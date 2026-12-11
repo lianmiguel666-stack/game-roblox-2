@@ -25,7 +25,7 @@ def luau2lua(code):
     return '\n'.join(out)
 
 L = lua54.LuaRuntime(unpack_returned_tuples=True)
-L.execute(open(os.path.join(RAIZ, 'tools', 'teste-monstros', 'mock.lua')).read())
+L.execute(open(os.path.join(AQUI, 'mock.lua')).read())
 L.execute(open(os.path.join(AQUI, 'mock_extra.lua'), encoding='utf-8').read())
 
 def ler(caminho):

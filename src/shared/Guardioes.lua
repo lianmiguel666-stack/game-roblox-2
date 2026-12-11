@@ -23,7 +23,7 @@ local G = {}
 G.LISTA = {
 	{
 		id = "EmberKnight", nome = "Ember Knight", raridade = "Comum", estilo = "cavaleiro",
-		cor = Color3.fromRGB(200, 70, 40), corAura = Color3.fromRGB(255, 140, 40),
+		cor = Color3.fromRGB(175, 45, 30), corAura = Color3.fromRGB(255, 120, 30), corDetalhe = Color3.fromRGB(255, 195, 70),
 		desc = "A burning knight that never stops swinging.",
 		golpe = 10,
 		E = { nome = "Flame Fist", tipo = "projetil", cd = 5, dano = 28, vel = 80, alcance = 70, raio = 3, efeito = "queimar" },
@@ -32,7 +32,7 @@ G.LISTA = {
 	},
 	{
 		id = "StoneGolem", nome = "Stone Golem", raridade = "Comum", estilo = "golem",
-		cor = Color3.fromRGB(130, 105, 85), corAura = Color3.fromRGB(230, 180, 110),
+		cor = Color3.fromRGB(120, 98, 80), corAura = Color3.fromRGB(255, 150, 50), corDetalhe = Color3.fromRGB(105, 150, 75),
 		desc = "Slow, heavy and very hard to knock down.",
 		golpe = 12,
 		E = { nome = "Ground Slam", tipo = "area", cd = 7, dano = 32, raio = 14, empurrao = 45, efeito = "atordoar" },
@@ -41,7 +41,7 @@ G.LISTA = {
 	},
 	{
 		id = "GaleSprite", nome = "Gale Sprite", raridade = "Comum", estilo = "fada",
-		cor = Color3.fromRGB(120, 230, 170), corAura = Color3.fromRGB(200, 255, 230),
+		cor = Color3.fromRGB(80, 215, 145), corAura = Color3.fromRGB(170, 255, 220), corDetalhe = Color3.fromRGB(240, 255, 250),
 		desc = "A tiny spirit of the wind. Fast and slippery.",
 		golpe = 9,
 		E = { nome = "Gust Dash", tipo = "investida", cd = 4, dano = 20, dist = 35, raio = 6 },
@@ -50,7 +50,7 @@ G.LISTA = {
 	},
 	{
 		id = "FrostWarden", nome = "Frost Warden", raridade = "Raro", estilo = "guerreiro",
-		cor = Color3.fromRGB(110, 180, 230), corAura = Color3.fromRGB(190, 240, 255),
+		cor = Color3.fromRGB(60, 130, 210), corAura = Color3.fromRGB(140, 230, 255), corDetalhe = Color3.fromRGB(225, 245, 255),
 		desc = "Guardian of the frozen gate. Everything it hits slows down.",
 		golpe = 11,
 		E = { nome = "Ice Lance", tipo = "projetil", cd = 5, dano = 34, vel = 100, alcance = 85, raio = 3, efeito = "lento" },
@@ -59,7 +59,7 @@ G.LISTA = {
 	},
 	{
 		id = "VoltFang", nome = "Volt Fang", raridade = "Raro", estilo = "fera",
-		cor = Color3.fromRGB(255, 210, 50), corAura = Color3.fromRGB(255, 250, 150),
+		cor = Color3.fromRGB(255, 195, 25), corAura = Color3.fromRGB(90, 220, 255), corDetalhe = Color3.fromRGB(45, 45, 60),
 		desc = "A lightning wolf spirit that strikes before you blink.",
 		golpe = 11,
 		E = { nome = "Thunder Dash", tipo = "investida", cd = 5, dano = 30, dist = 40, raio = 7, efeito = "atordoar" },
@@ -68,7 +68,7 @@ G.LISTA = {
 	},
 	{
 		id = "ShadeStalker", nome = "Shade Stalker", raridade = "Raro", estilo = "ninja",
-		cor = Color3.fromRGB(70, 40, 110), corAura = Color3.fromRGB(170, 90, 255),
+		cor = Color3.fromRGB(80, 45, 130), corAura = Color3.fromRGB(180, 90, 255), corDetalhe = Color3.fromRGB(22, 16, 32),
 		desc = "It hides in your shadow and appears behind your enemy.",
 		golpe = 12,
 		E = { nome = "Shadow Step", tipo = "teleporte", cd = 6, dano = 40, alcance = 45 },
@@ -77,7 +77,7 @@ G.LISTA = {
 	},
 	{
 		id = "TideOracle", nome = "Tide Oracle", raridade = "Epico", estilo = "mago",
-		cor = Color3.fromRGB(40, 170, 180), corAura = Color3.fromRGB(120, 255, 240),
+		cor = Color3.fromRGB(22, 115, 170), corAura = Color3.fromRGB(90, 255, 235), corDetalhe = Color3.fromRGB(240, 210, 130),
 		desc = "Speaks with the ocean. Heals friends and drowns enemies.",
 		golpe = 12,
 		E = { nome = "Water Bullets", tipo = "projetil", cd = 5, dano = 16, vel = 110, alcance = 80, raio = 2.5, qtd = 5, espalhar = 22 },
@@ -86,7 +86,7 @@ G.LISTA = {
 	},
 	{
 		id = "IronColossus", nome = "Iron Colossus", raridade = "Epico", estilo = "golem",
-		cor = Color3.fromRGB(120, 125, 140), corAura = Color3.fromRGB(255, 120, 60),
+		cor = Color3.fromRGB(120, 125, 140), corAura = Color3.fromRGB(255, 110, 40), corDetalhe = Color3.fromRGB(55, 58, 66),
 		desc = "A walking fortress. Its punches shake the ground.",
 		golpe = 15,
 		E = { nome = "Hammer Drop", tipo = "area", cd = 7, dano = 55, raio = 10, frente = 9, efeito = "atordoar", empurrao = 35 },
@@ -95,7 +95,7 @@ G.LISTA = {
 	},
 	{
 		id = "ClockworkSage", nome = "Clockwork Sage", raridade = "Lendario", estilo = "relogio",
-		cor = Color3.fromRGB(200, 160, 70), corAura = Color3.fromRGB(255, 230, 140),
+		cor = Color3.fromRGB(190, 140, 55), corAura = Color3.fromRGB(255, 225, 120), corDetalhe = Color3.fromRGB(105, 65, 38),
 		desc = "Made of golden gears. It can stop the clock for a few seconds.",
 		golpe = 13,
 		E = { nome = "Gear Storm", tipo = "projetil", cd = 5, dano = 24, vel = 100, alcance = 80, raio = 3, qtd = 4, espalhar = 18 },
@@ -104,7 +104,7 @@ G.LISTA = {
 	},
 	{
 		id = "StarWeaver", nome = "Star Weaver", raridade = "Lendario", estilo = "celestial",
-		cor = Color3.fromRGB(40, 50, 140), corAura = Color3.fromRGB(150, 190, 255),
+		cor = Color3.fromRGB(30, 35, 110), corAura = Color3.fromRGB(140, 180, 255), corDetalhe = Color3.fromRGB(230, 235, 255),
 		desc = "Sews the night sky together. Calls down falling stars.",
 		golpe = 13,
 		E = { nome = "Star Bolt", tipo = "projetil", cd = 4, dano = 45, vel = 130, alcance = 95, raio = 4.5 },
@@ -113,7 +113,7 @@ G.LISTA = {
 	},
 	{
 		id = "VoidMonarch", nome = "Void Monarch", raridade = "Mitico", estilo = "rei",
-		cor = Color3.fromRGB(30, 15, 45), corAura = Color3.fromRGB(255, 50, 200),
+		cor = Color3.fromRGB(28, 12, 40), corAura = Color3.fromRGB(255, 40, 190), corDetalhe = Color3.fromRGB(95, 35, 130),
 		desc = "Ruler of the empty space between stars.",
 		golpe = 16,
 		E = { nome = "Void Spear", tipo = "feixe", cd = 5, dano = 70, alcance = 80, largura = 5 },
@@ -122,7 +122,7 @@ G.LISTA = {
 	},
 	{
 		id = "PrismSeraph", nome = "Prism Seraph", raridade = "Mitico", estilo = "anjo",
-		cor = Color3.fromRGB(245, 245, 255), corAura = Color3.fromRGB(255, 200, 255),
+		cor = Color3.fromRGB(245, 245, 255), corAura = Color3.fromRGB(255, 190, 255), corDetalhe = Color3.fromRGB(255, 210, 110),
 		desc = "A six-winged spirit of pure light. Heals and judges.",
 		golpe = 15,
 		E = { nome = "Prism Beam", tipo = "feixe", cd = 5, dano = 65, alcance = 85, largura = 6, ticks = 2 },
