@@ -69,7 +69,114 @@ local FORMAS = {
 	anjo = { cw = 2.3, ch = 1.5, cd = 1.2, aw = 0.56, ua = 1.05, fa = 1.0, fw = 0.75, punho = 0.82, hs = 0.95, lw = 0.6, baixo = "manto" },
 }
 
+---------------------------------------------------------------------------
+-- MODELO 3D DE FORA (Meshy ou outro): se existir um modelo com o MESMO id do
+-- guardião (ex.: "EmberKnight") dentro da pasta ReplicatedStorage.ModelosMeshy,
+-- o jogo usa ele no lugar do guardião de blocos. Se não existir, usa os blocos.
+-- Atributos opcionais no modelo importado: Altura (studs, padrão 6.5) e
+-- GirarY (graus, para virar um modelo que ficou de costas).
+---------------------------------------------------------------------------
+local ALTURA_MESHY = 6.5
+
+local function modeloImportado(id)
+	local RS = game:GetService("ReplicatedStorage")
+	local pasta = RS:FindFirstChild("ModelosMeshy")
+	return pasta and pasta:FindFirstChild(id)
+end
+Modelos.modeloImportado = modeloImportado
+
+local function guardiaoImportado(def, radiante, original)
+	local m = Instance.new("Model")
+	m.Name = "Guardiao"
+	m:SetAttribute("Id", def.id)
+	m:SetAttribute("Radiante", radiante == true)
+	m:SetAttribute("Importado", true)
+	local aura = radiante and OURO or def.corAura
+
+	local raiz = parte(m, "Raiz", Vector3.new(1, 1, 1), CFrame.new(), def.cor, nil, 1)
+	m.PrimaryPart = raiz
+
+	local c = original:Clone()
+	if c:IsA("BasePart") then
+		local embrulho = Instance.new("Model")
+		c.Parent = embrulho
+		c = embrulho
+	end
+	c.Name = "Corpo"
+	local pecas = {}
+	for _, d in ipairs(c:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+			d.Massless = true
+			d.CastShadow = false
+			table.insert(pecas, d)
+		end
+	end
+	if #pecas == 0 then
+		c:Destroy()
+		return nil
+	end
+	-- deixa do tamanho certo e com o centro na Raiz
+	local altura = original:GetAttribute("Altura") or ALTURA_MESHY
+	local _, tam = c:GetBoundingBox()
+	if tam.Y > 0.01 then
+		c:ScaleTo(c:GetScale() * altura / tam.Y)
+	end
+	local centro = c:GetBoundingBox()
+	local giro = math.rad(original:GetAttribute("GirarY") or 0)
+	local rot = centro - centro.Position
+	for _, p in ipairs(pecas) do
+		local rel = centro:Inverse() * p.CFrame
+		p.CFrame = CFrame.Angles(0, giro, 0) * (rot * rel)
+	end
+	c.Parent = m
+	for _, p in ipairs(pecas) do
+		soldar(raiz, p)
+		p.Anchored = false
+	end
+
+	-- brilho e chamas de aura (igual aos de blocos)
+	local luz = Instance.new("PointLight")
+	luz.Color = aura
+	luz.Range = 12
+	luz.Brightness = radiante and 3 or 1.6
+	luz.Parent = raiz
+	local ch2 = Instance.new("ParticleEmitter")
+	ch2.Name = "AuraChama"
+	ch2.Color = ColorSequence.new(aura, clarear(aura, 0.6))
+	ch2.LightEmission = 1
+	ch2.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.4), NumberSequenceKeypoint.new(1, 0.1) })
+	ch2.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 1) })
+	ch2.Lifetime = NumberRange.new(0.5, 0.9)
+	ch2.Rate = radiante and 24 or 12
+	ch2.Speed = NumberRange.new(3, 5)
+	ch2.EmissionDirection = Enum.NormalId.Top
+	ch2.SpreadAngle = Vector2.new(35, 35)
+	ch2.LockedToPart = true
+	ch2.Parent = raiz
+	local contorno = Instance.new("Highlight")
+	contorno.FillTransparency = 1
+	contorno.OutlineColor = aura
+	contorno.OutlineTransparency = radiante and 0 or 0.55
+	contorno.Parent = m
+	if radiante then
+		local brilho = Instance.new("Sparkles")
+		brilho.SparkleColor = Color3.fromRGB(255, 220, 90)
+		brilho.Parent = raiz
+	end
+	return m
+end
+
 function Modelos.guardiao(def, radiante)
+	local importado = modeloImportado(def.id)
+	if importado then
+		local ok, m = pcall(guardiaoImportado, def, radiante, importado)
+		if ok and m then return m end
+		warn("[Aura Guardians] modelo importado de " .. def.id .. " deu erro, usando o de blocos: " .. tostring(m))
+	end
 	local m = Instance.new("Model")
 	m.Name = "Guardiao"
 	m:SetAttribute("Id", def.id)
