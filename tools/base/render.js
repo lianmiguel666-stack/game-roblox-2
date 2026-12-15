@@ -56,7 +56,7 @@ function renderizar(cena, W, H) {
     m.castShadow = !(tr > 0.5) && !neon;
     m.receiveShadow = true;
     grupo.add(m);
-    if (!(tr > 0.3) && cena.contorno !== false && Math.max(sx, sy, sz) < 400) {
+    if (!(tr > 0.3) && cena.contorno !== false && Math.max(sx, sy, sz) < 400 && !forma.includes('Ball') && !forma.includes('Cylinder')) {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
       e.applyMatrix4(mx);
       grupo.add(e);

@@ -251,7 +251,7 @@ function Modelos.guardiao(def, radiante)
 	P("Costas", Vector3.new(cw * 0.7, ch * 0.75, 0.2), O * CFrame.new(0, ch * 0.05, cd / 2 + 0.08), escuro, matArmadura)
 
 	---------------------------------------------------------------- cabeça
-	local hs = F.hs * 1.1
+	local hs = F.hs * 1.25
 	local pescY = ch / 2 + 0.15
 	local cabCF = O * CFrame.new(0, pescY + 0.1 + hs / 2, 0)
 	local corCab = (estilo == "anjo" or estilo == "fada") and claro or cor
@@ -271,11 +271,13 @@ function Modelos.guardiao(def, radiante)
 	local fz = -hs * 0.475
 	H("Rosto", Vector3.new(hs * 0.74, hs * 0.5, 0.08), CFrame.new(0, -0.02, fz - 0.03), escurecer(cor, 0.35))
 	for _, lado in ipairs({ -1, 1 }) do
-		H("Olho", Vector3.new(hs * 0.3, hs * 0.11, 0.06), CFrame.new(lado * hs * 0.19, hs * 0.04, fz - 0.08) * CFrame.Angles(0, 0, lado * 0.32), aura, NEON)
+		H("Olho", Vector3.new(hs * 0.34, hs * 0.16, 0.06), CFrame.new(lado * hs * 0.19, hs * 0.03, fz - 0.08) * CFrame.Angles(0, 0, lado * 0.3), aura, NEON)
+		H("OlhoMiolo", Vector3.new(hs * 0.17, hs * 0.07, 0.05), CFrame.new(lado * hs * 0.17, hs * 0.035, fz - 0.115) * CFrame.Angles(0, 0, lado * 0.3), Color3.new(1, 1, 1), NEON)
 		H("Bochecha", Vector3.new(0.12, hs * 0.45, hs * 0.55), CFrame.new(lado * hs * 0.47, -hs * 0.1, -hs * 0.12), det, matDet)
 	end
 	H("Testa", Vector3.new(hs * 0.82, 0.14, 0.14), CFrame.new(0, hs * 0.2, fz - 0.06), det, matDet)
 	H("Queixo", Vector3.new(hs * 0.42, hs * 0.18, 0.12), CFrame.new(0, -hs * 0.36, fz - 0.03), det, matDet)
+	H("Boca", Vector3.new(hs * 0.3, 0.06, 0.05), CFrame.new(0, -hs * 0.2, fz - 0.07), aura, NEON, 0.2)
 	H("Marca", Vector3.new(0.09, hs * 0.22, 0.05), CFrame.new(0, hs * 0.34, fz - 0.06), aura, NEON)
 
 	---------------------------------------------------------------- braços
@@ -296,6 +298,8 @@ function Modelos.guardiao(def, radiante)
 			return P(nome, tam, oCF * off, c, mat, tr, forma, braco)
 		end
 		local cotY = -ua + 0.1
+		B("OmbroBola", Vector3.new(aw * 1.3, aw * 1.3, aw * 1.3), CFrame.new(0, -0.05, 0), cor, matCorpo, 0, Enum.PartType.Ball)
+		B("CotoveloBola", Vector3.new(aw * 1.05, aw * 1.05, aw * 1.05), CFrame.new(0, cotY, 0), escuro, matCorpo, 0, Enum.PartType.Ball)
 		B("Cotovelo", Vector3.new(aw * 1.15, 0.3, aw * 1.15), CFrame.new(0, cotY, 0), det, matDet)
 		B("Antebraco", Vector3.new(fw, fa, fw * 1.05), CFrame.new(0, cotY - fa / 2 - 0.08, -0.04), claro, matArmadura)
 		B("Faixa", Vector3.new(fw * 1.06, 0.1, fw * 1.1), CFrame.new(0, cotY - fa * 0.35, -0.04), aura, NEON)
@@ -305,10 +309,19 @@ function Modelos.guardiao(def, radiante)
 		B("Punho" .. nl, Vector3.new(tp, tp * 0.85, tp), CFrame.new(0, pY, -0.06), escurecer(cor, 0.8), matCorpo)
 		B("Nos", Vector3.new(tp * 1.04, tp * 0.28, 0.16), CFrame.new(0, pY - tp * 0.12, -0.06 - tp / 2 - 0.04), det, matDet)
 		B("NosBrilho", Vector3.new(tp * 0.9, 0.07, 0.05), CFrame.new(0, pY - tp * 0.12, -0.06 - tp / 2 - 0.13), aura, NEON)
+		for k = 0, 3 do
+			B("Dedo", Vector3.new(tp * 0.24, tp * 0.24, tp * 0.24), CFrame.new((k - 1.5) * tp * 0.25, pY + tp * 0.12, -0.06 - tp / 2 - 0.04), escurecer(cor, 0.8), matCorpo, 0, Enum.PartType.Ball)
+		end
+		B("Polegar", Vector3.new(tp * 0.3, tp * 0.3, tp * 0.3), CFrame.new(-lado * tp * 0.5, pY, -0.06 - tp * 0.25), escurecer(cor, 0.8), matCorpo, 0, Enum.PartType.Ball)
+		-- manopla que abre no punho
+		B("Manopla", Vector3.new(fw * 1.3, 0.34, fw * 1.3), CFrame.new(0, cotY - fa + 0.12, -0.04) * CFrame.Angles(0, 0.785, 0), det, matDet)
 		-- ombreira em camadas (presa no tronco, o braço gira por dentro)
 		local ombY = ombroPos.Y + 0.28
 		local ox = ombroPos.X + lado * 0.05
-		P("Ombreira", Vector3.new(aw * 2.1, 0.42, cd * 1.08), O * CFrame.new(ox, ombY, 0) * CFrame.Angles(0, 0, -lado * 0.28), det, matDet)
+		-- ombreira arredondada (meio cilindro deitado) + aba de placa
+		local dOmb = math.min(aw * 1.8, 1.25)
+		P("Ombreira", Vector3.new(cd * 0.9, dOmb, dOmb), O * CFrame.new(ox, ombY - dOmb * 0.3, 0) * CFrame.Angles(0, 0, -lado * 0.28) * CFrame.Angles(0, math.rad(90), 0), det, matDet, 0, Enum.PartType.Cylinder)
+		P("OmbreiraTopo", Vector3.new(0.22, 0.22, cd * 0.95), O * CFrame.new(ox + lado * 0.05, ombY - dOmb * 0.3 + dOmb * 0.5, 0) * CFrame.Angles(0, 0, -lado * 0.28), aura, NEON, 0.1)
 		P("Ombreira2", Vector3.new(aw * 1.45, 0.3, cd * 0.9), O * CFrame.new(ox + lado * 0.2, ombY - 0.3, 0) * CFrame.Angles(0, 0, -lado * 0.45), cor, matArmadura)
 		P("OmbreiraBrilho", Vector3.new(aw * 1.6, 0.07, cd * 1.0), O * CFrame.new(ox + lado * 0.24, ombY - 0.49, 0) * CFrame.Angles(0, 0, -lado * 0.45), aura, NEON)
 		local ponta = (estilo == "rei" or estilo == "cavaleiro" or estilo == "guerreiro")
@@ -358,9 +371,13 @@ function Modelos.guardiao(def, radiante)
 			local joelhoCF = coxaCF * CFrame.new(0, -1.15, 0)
 			P("Joelho", Vector3.new(lw * 1.15, lw * 0.75, lw * 1.0), joelhoCF * CFrame.new(0, 0, -0.08), det, matDet)
 			local canelaCF = joelhoCF * CFrame.Angles(0.45, 0, 0)
-			P("Canela", Vector3.new(lw * 0.95, 0.9, lw * 0.95), canelaCF * CFrame.new(0, -0.5, 0), claro, matArmadura, 0.15)
-			P("Fumaca", Vector3.new(lw * 0.6, 0.5, lw * 0.6), canelaCF * CFrame.new(0, -1.15, 0) * CFrame.Angles(0, 0.785, 0), aura, NEON, 0.55)
-			P("Fumaca2", Vector3.new(lw * 0.3, 0.4, lw * 0.3), canelaCF * CFrame.new(0, -1.55, 0.05) * CFrame.Angles(0, 0.785, 0), aura, NEON, 0.75)
+			P("JoelhoBola", Vector3.new(lw * 1.05, lw * 1.05, lw * 1.05), joelhoCF, escuro, matCorpo, 0, Enum.PartType.Ball)
+			P("Canela", Vector3.new(lw * 1.0, 0.75, lw * 1.0), canelaCF * CFrame.new(0, -0.42, 0), claro, matArmadura)
+			P("CanelaBrilho", Vector3.new(lw * 1.05, 0.08, lw * 1.05), canelaCF * CFrame.new(0, -0.62, 0), aura, NEON)
+			-- a perna some num rastro de aura (o guardião flutua)
+			for k, d in ipairs({ { 1.05, 0.3 }, { 0.8, 0.5 }, { 0.55, 0.68 }, { 0.32, 0.82 } }) do
+				P("Rastro", Vector3.new(lw * d[1], lw * d[1], lw * d[1]), canelaCF * CFrame.new(0, -0.8 - k * lw * 0.55, 0.06 * k * k), aura, NEON, d[2], Enum.PartType.Ball)
+			end
 		end
 	else
 		-- manto (saia que abre) ou cauda de espírito
@@ -372,8 +389,10 @@ function Modelos.guardiao(def, radiante)
 			P("Manto", Vector3.new(cw * 0.34, comp, 0.12), O * CFrame.new(0, quadrilY, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -cd * 0.42) * CFrame.Angles(0.3, 0, 0) * CFrame.new(0, -comp / 2, 0), c, matCorpo)
 			P("MantoBarra", Vector3.new(cw * 0.34, 0.12, 0.14), O * CFrame.new(0, quadrilY, 0) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -cd * 0.42) * CFrame.Angles(0.3, 0, 0) * CFrame.new(0, -comp + 0.06, -0.02), aura, NEON)
 		end
-		P("Cauda1", Vector3.new(cw * 0.45, 0.8, cd * 0.55), O * CFrame.new(0, quadrilY - comp + 0.2, 0.15), aura, NEON, 0.45)
-		P("Cauda2", Vector3.new(cw * 0.25, 0.7, cd * 0.32), O * CFrame.new(0, quadrilY - comp - 0.45, 0.35), aura, NEON, 0.65)
+		for k, d in ipairs({ { 0.55, 0.35 }, { 0.42, 0.5 }, { 0.3, 0.65 }, { 0.18, 0.8 } }) do
+			local r = cw * d[1]
+			P("Rastro", Vector3.new(r, r, r), O * CFrame.new(0, quadrilY - comp + 0.35 - k * r * 0.7, 0.1 + 0.08 * k * k), aura, NEON, d[2], Enum.PartType.Ball)
+		end
 	end
 
 	---------------------------------------------------------------- anel de aura nas costas
@@ -396,9 +415,9 @@ function Modelos.guardiao(def, radiante)
 
 	---------------------------------------------------------------- estilos
 	if estilo == "cavaleiro" then
-		H("Elmo", Vector3.new(hs * 1.08, hs * 0.55, hs * 1.08), CFrame.new(0, hs * 0.26, 0.02), det, METAL)
+		H("Elmo", Vector3.new(hs * 1.08, hs * 0.42, hs * 1.08), CFrame.new(0, hs * 0.36, 0.02), det, METAL)
 		H("ElmoNuca", Vector3.new(hs * 1.06, hs * 0.75, 0.2), CFrame.new(0, -hs * 0.02, hs * 0.48), det, METAL)
-		H("Viseira", Vector3.new(hs * 0.9, 0.1, 0.1), CFrame.new(0, hs * 0.04, fz - 0.12), aura, NEON)
+		H("Viseira", Vector3.new(hs * 0.9, 0.1, 0.1), CFrame.new(0, hs * 0.16, fz - 0.12), aura, NEON)
 		-- penacho de fogo
 		for k = 0, 4 do
 			H("Penacho", Vector3.new(0.18, 0.75 - k * 0.07, 0.32), CFrame.new(0, hs * 0.62 + 0.15 - k * 0.04, -hs * 0.25 + k * 0.28) * CFrame.Angles(-0.25 - k * 0.22, 0, 0), k < 2 and aura or det, k < 2 and NEON or METAL, k < 2 and 0.1 or 0)
@@ -423,7 +442,7 @@ function Modelos.guardiao(def, radiante)
 					P("Rebite", Vector3.new(0.14, 0.14, 0.14), O * CFrame.new(lado * cw * 0.42, k * 0.4, -cd / 2 - 0.02), det, METAL, 0, Enum.PartType.Ball)
 				end
 			end
-			H("Capacete", Vector3.new(hs * 1.1, hs * 0.35, hs * 1.1), CFrame.new(0, hs * 0.35, 0), det, METAL)
+			H("Capacete", Vector3.new(hs * 1.1, hs * 0.3, hs * 1.1), CFrame.new(0, hs * 0.4, 0), det, METAL)
 		else
 			-- rachaduras de magma e pedras soltas
 			P("Racha1", Vector3.new(0.09, 1.2, 0.05), O * CFrame.new(-cw * 0.32, ch * 0.05, -cd / 2 - 0.15) * CFrame.Angles(0, 0, 0.5), aura, NEON)
@@ -437,7 +456,7 @@ function Modelos.guardiao(def, radiante)
 				P("Flutua", Vector3.new(0.35, 0.3, 0.35), anelCF * CFrame.new(math.cos(a) * cw * 0.62, math.sin(a) * cw * 0.62, 0) * CFrame.Angles(a, a * 2, 0), escurecer(cor, 0.9), Enum.Material.Slate)
 			end
 		end
-		H("Testao", Vector3.new(hs * 1.05, hs * 0.25, hs * 0.5), CFrame.new(0, hs * 0.22, -hs * 0.3), escurecer(cor, 0.8), matArmadura)
+		H("Testao", Vector3.new(hs * 1.05, hs * 0.2, hs * 0.5), CFrame.new(0, hs * 0.26, -hs * 0.3), escurecer(cor, 0.8), matArmadura)
 	elseif estilo == "fada" then
 		-- 4 asas de inseto (grandes em cima, pequenas embaixo)
 		for _, lado in ipairs({ -1, 1 }) do
@@ -460,7 +479,7 @@ function Modelos.guardiao(def, radiante)
 		-- fitas de vento em volta
 		anel("Vento", O * CFrame.new(0, -0.6, 0) * CFrame.Angles(math.rad(90), 0, 0.3), cw * 0.75, 14, 0.06, 0.08, det, NEON, 0.4, nil, 0, math.pi * 1.3)
 	elseif estilo == "guerreiro" then
-		H("Elmo", Vector3.new(hs * 1.06, hs * 0.5, hs * 1.06), CFrame.new(0, hs * 0.28, 0.02), det, Enum.Material.Ice, 0.1)
+		H("Elmo", Vector3.new(hs * 1.06, hs * 0.4, hs * 1.06), CFrame.new(0, hs * 0.36, 0.02), det, Enum.Material.Ice, 0.1)
 		for k = -2, 2 do
 			H("Coroa", Vector3.new(0.16, 0.9 - math.abs(k) * 0.18, 0.16), CFrame.new(k * hs * 0.2, hs * 0.75 - math.abs(k) * 0.08, -hs * 0.2) * CFrame.Angles(-0.15, 0, -k * 0.25), aura, NEON, 0.1)
 		end
@@ -505,7 +524,7 @@ function Modelos.guardiao(def, radiante)
 		end
 	elseif estilo == "ninja" then
 		-- capuz, máscara de fenda única, cachecol esvoaçante
-		H("Capuz", Vector3.new(hs * 1.08, hs * 0.6, hs * 1.08), CFrame.new(0, hs * 0.25, 0.04), escuro, Enum.Material.Fabric)
+		H("Capuz", Vector3.new(hs * 1.08, hs * 0.45, hs * 1.08), CFrame.new(0, hs * 0.34, 0.04), escuro, Enum.Material.Fabric)
 		H("CapuzBico", Vector3.new(hs * 0.7, hs * 0.5, hs * 0.5), CFrame.new(0, hs * 0.2, hs * 0.55) * CFrame.Angles(0.6, 0, 0), escuro, Enum.Material.Fabric)
 		H("Mascara", Vector3.new(hs * 0.94, hs * 0.42, 0.14), CFrame.new(0, -hs * 0.22, fz - 0.08), det, Enum.Material.Fabric)
 		H("Fenda", Vector3.new(hs * 0.7, 0.07, 0.06), CFrame.new(0, hs * 0.04, fz - 0.14), aura, NEON)
@@ -519,7 +538,7 @@ function Modelos.guardiao(def, radiante)
 		end
 		P("EstrelaMeio", Vector3.new(0.3, 0.3, 0.1), anelCF * CFrame.new(0, 0, 0.02), aura, NEON, 0, Enum.PartType.Ball)
 	elseif estilo == "mago" then
-		H("Capuz", Vector3.new(hs * 1.15, hs * 0.75, hs * 1.15), CFrame.new(0, hs * 0.25, 0.06), escuro, Enum.Material.Fabric)
+		H("Capuz", Vector3.new(hs * 1.15, hs * 0.55, hs * 1.15), CFrame.new(0, hs * 0.35, 0.06), escuro, Enum.Material.Fabric)
 		H("CapuzPonta", Vector3.new(hs * 0.65, hs * 0.65, hs * 0.65), CFrame.new(0, hs * 0.7, hs * 0.35) * CFrame.Angles(0.5, 0, 0), escuro, Enum.Material.Fabric)
 		H("CapuzBorda", Vector3.new(hs * 1.18, 0.1, 0.1), CFrame.new(0, hs * 0.5, -hs * 0.52), det, METAL)
 		-- barbatanas na gola (ondas)
@@ -559,7 +578,7 @@ function Modelos.guardiao(def, radiante)
 		P("PenduloPeso", Vector3.new(0.12, 0.65, 0.65), O * CFrame.new(0, cintoY - 2.55, 0.55) * CFrame.Angles(0, math.rad(90), 0), aura, NEON, 0, Enum.PartType.Cylinder)
 	elseif estilo == "celestial" then
 		-- elmo de lua crescente, capa de estrelas, órbita
-		H("Elmo", Vector3.new(hs * 1.05, hs * 0.45, hs * 1.05), CFrame.new(0, hs * 0.3, 0.02), det, METAL)
+		H("Elmo", Vector3.new(hs * 1.05, hs * 0.38, hs * 1.05), CFrame.new(0, hs * 0.37, 0.02), det, METAL)
 		anel("Lua", cabCF * CFrame.new(0, hs * 0.85, -0.1), hs * 0.5, 8, 0.12, 0.12, aura, NEON, 0, cabeca, math.rad(200), math.rad(340))
 		for k = -3, 3 do
 			P("Capa", Vector3.new(cw * 0.2, 3.0 - math.abs(k) * 0.22, 0.08), O * CFrame.new(k * cw * 0.15, -0.9, cd / 2 + 0.3 + math.abs(k) * 0.08) * CFrame.Angles(0.1, k * 0.08, 0), k % 2 == 0 and cor or escuro, Enum.Material.Fabric)
@@ -624,8 +643,11 @@ function Modelos.guardiao(def, radiante)
 
 	-- chamas de aura subindo das costas (silhueta de "espírito")
 	for k = -2, 2 do
-		local alto = 2.4 - math.abs(k) * 0.45
-		P("ChamaAura", Vector3.new(0.45, alto, 0.12), O * CFrame.new(k * cw * 0.2, ch * 0.35 + alto * 0.25, cd / 2 + 0.85) * CFrame.Angles(0, 0, -k * 0.22), aura, NEON, 0.78)
+		local alto = 3.0 - math.abs(k) * 0.55
+		local cf = O * CFrame.new(k * cw * 0.22, ch * 0.4 + alto * 0.3, cd / 2 + 0.85) * CFrame.Angles(0, 0, -k * 0.25)
+		P("ChamaAura", Vector3.new(0.6, alto, 0.1), cf, aura, NEON, 0.62)
+		P("ChamaMiolo", Vector3.new(0.24, alto * 0.7, 0.1), cf * CFrame.new(0, -alto * 0.1, -0.05), clarear(aura, 0.55), NEON, 0.35)
+		P("ChamaPonta", Vector3.new(0.34, 0.34, 0.1), cf * CFrame.new(0, alto / 2, 0) * CFrame.Angles(0, 0, 0.785), aura, NEON, 0.62)
 	end
 
 	---------------------------------------------------------------- luz e partículas
